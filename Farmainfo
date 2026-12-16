@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmainfo | Plataforma de Estudos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --surface: #f5f8f5;
+      --text: #20352b;
+      --muted: #829087;
+      --green: #18764e;
+      --green-dark: #10583a;
+      --gold: #c19b43;
+      --border: #e8ede8;
+      --user: #edf5ef;
+      --shadow: 0 10px 35px rgba(20,70,45,.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body.dark {
+      --bg: #101a15;
+      --panel: #17231c;
+      --surface: #202f25;
+      --text: #f0f5f0;
+      --muted: #a2b2a6;
+      --green: #54bd87;
+      --green-dark: #3d9e6d;
+      --gold: #dfbd69;
+      --border: #304237;
+      --user: #263b2d;
+      --shadow: 0 10px 35px rgba(0,0,0,.15);
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      background: var(--bg);
+    }
+
+    /* MENU LATERAL */
+
+    .sidebar {
+      width: 265px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 25px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 35px;
+      padding: 0 5px;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+    }
+
+    .brand-name {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1.4px;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      display: none;
+    }
+
+    .new-chat {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .new-chat:hover {
+      background: var(--green-dark);
+    }
+
+    .side-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      margin: 30px 8px 12px;
+    }
+
+    .side-item {
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .side-item:hover,
+    .side-item.active {
+      background: var(--surface);
+      color: var(--green);
+    }
+
+    .side-bottom {
+      margin-top: auto;
+    }
+
+    .theme-button {
+      width: 100%;
+      padding: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* ÁREA PRINCIPAL */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .topbar {
+      height: 70px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      background: var(--panel);
+    }
+
+    .top-title {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .status {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+
+    /* CHAT */
+
+    .chat-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      max-width: 950px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 35px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto 0;
+      padding: 25px 0;
+    }
+
+    .welcome-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 21px;
+      background: var(--surface);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      border: 1px solid var(--border);
+    }
+
+    .welcome h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 900;
+      letter-spacing: -.8px;
+      margin-bottom: 10px;
+    }
+
+    .welcome h1 span {
+      color: var(--green);
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 470px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 27px;
+    }
+
+    .suggestion {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .suggestion:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 85%;
+      animation: appear .25s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .message.user .avatar {
+      background: var(--green);
+      color: white;
+    }
+
+    .bubble {
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: var(--surface);
+      line-height: 1.7;
+      font-size: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .message.user .bubble {
+      background: var(--user);
+      border: 1px solid var(--border);
+    }
+
+    .typing {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px;
+    }
+
+    /* CAMPO DE PERGUNTAS */
+
+    .input-area {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      padding: 18px 0 8px;
+      background: var(--bg);
+      z-index: 5;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 17px;
+      padding: 8px 9px 8px 17px;
+      box-shadow: var(--shadow);
+      transition: .2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--green);
+    }
+
+    .input-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      padding: 10px 0;
+    }
+
+    .input-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .send-button {
+      width: 43px;
+      height: 43px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .send-button:hover {
+      background: var(--green-dark);
+    }
+
+    .disclaimer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 11px;
+      padding-bottom: 3px;
+    }
+
+    /* BIBLIOTECA */
+
+    .library-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 30px;
+    }
+
+    .library-view h2 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .library-view p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .library-search {
+      width: 100%;
+      max-width: 500px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 13px;
+    }
+
+    .concept-card {
+      padding: 17px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .concept-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .concept-card h3 {
+      color: var(--green);
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        width: 68px;
+        padding: 18px 9px;
+        align-items: center;
+      }
+
+      .brand {
+        padding: 0;
+        margin-bottom: 25px;
+      }
+
+      .brand > div:last-child,
+      .new-chat span,
+      .side-label,
+      .side-item span,
+      .theme-button span {
+        display: none;
+      }
+
+      .new-chat {
+        padding: 12px 0;
+        font-size: 20px;
+      }
+
+      .side-item {
+        width: 48px;
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .theme-button {
+        padding: 12px 0;
+        font-size: 18px;
+      }
+
+      .topbar {
+        padding: 0 16px;
+        height: 60px;
+      }
+
+      .chat-view {
+        padding: 0 14px;
+      }
+
+      .messages {
+        padding: 22px 0;
+      }
+
+      .message {
+        max-width: 96%;
+      }
+
+      .library-view {
+        padding: 20px 14px;
+      }
+
+      .disclaimer {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg width="27" height="27" viewBox="0 0 32 32" fill="none">
+          <rect x="5" y="11" width="22" height="10" rx="5"
+                transform="rotate(-45 16 16)"
+                stroke="currentColor" stroke-width="2.8"/>
+          <path d="M12.5 19.5L19.5 12.5"
+                stroke="currentColor" stroke-width="2.8"/>
+          <path d="M16 6V10M14 8H18"
+                stroke="#c19b43" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">farma<span>info</span></div>
+        <div class="brand-sub">CONHECIMENTO FARMACÊUTICO</div>
+      </div>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      ＋ <span>Nova conversa</span>
+    </button>
+
+    <div class="side-label">MENU PRINCIPAL</div>
+
+    <div class="side-item active" id="chatTab">
+      💬 <span>Assistente</span>
+    </div>
+
+    <div class="side-item" id="libraryTab">
+      📚 <span>Biblioteca</span>
+    </div>
+
+    <div class="side-bottom">
+      <button class="theme-button" id="themeBtn">
+        ☾ <span>Alternar tema</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title">Assistente Farmacêutico</div>
+      <div class="status">Disponível</div>
+    </header>
+
+    <section class="chat-view" id="chatView">
+      <div class="messages" id="messages">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">💊</div>
+          <h1>Olá! Vamos ampliar seus <span>conhecimentos em saúde.</span></h1>
+          <p>
+            Explore farmacologia, anatomia e fisiologia, microbiologia,
+            química farmacêutica e fitoterapia em um só lugar.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-question="O que é farmacologia?">Farmacologia</button>
+            <button class="suggestion" data-question="O que estuda a anatomia humana?">Anatomia humana</button>
+            <button class="suggestion" data-question="O que é microbiologia?">Microbiologia</button>
+            <button class="suggestion" data-question="O que é química farmacêutica?">Química farmacêutica</button>
+            <button class="suggestion" data-question="O que é fitoterapia?">Fitoterapia</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="input-area">
+        <form id="chatForm">
+          <div class="input-box">
+            <input
+              type="text"
+              id="userInput"
+              placeholder="Pergunte sobre saúde e ciências farmacêuticas..."
+              autocomplete="off"
+              required
+            >
+            <button class="send-button" id="sendBtn" type="submit">↑</button>
+          </div>
+        </form>
+        <div class="disclaimer">
+          Informações educativas. Não substituem a orientação de um profissional de saúde.
+        </div>
+      </div>
+    </section>
+
+    <section class="library-view" id="libraryView">
+      <h2>Biblioteca de conhecimentos</h2>
+      <p>Explore conteúdos de farmacologia e das quatro novas áreas de estudo.</p>
+      <input
+        type="text"
+        class="library-search"
+        id="librarySearch"
+        placeholder="Pesquisar conceitos..."
+      >
+      <select class="library-filter" id="libraryFilter" aria-label="Filtrar por área">
+        <option value="Todas">Todas as áreas</option>
+        <option value="Farmacologia">Farmacologia</option>
+        <option value="Anatomia e fisiologia">Anatomia e fisiologia</option>
+        <option value="Microbiologia">Microbiologia</option>
+        <option value="Química farmacêutica">Química farmacêutica</option>
+        <option value="Fitoterapia">Fitoterapia</option>
+      </select>
+      <div class="concept-grid" id="conceptGrid"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // BASE DE CONHECIMENTO DO FARMAINFO
+
+  function normalize(text) {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\w\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const knowledge = [
+    {
+      title: "Farmacologia",
+      keywords: ["farmacologia", "estudo dos medicamentos"],
+      answer: "A farmacologia é a ciência que estuda os medicamentos e suas interações com os organismos vivos. Ela investiga seus efeitos, mecanismos de ação, aplicações e possíveis reações."
+    },
+    {
+      title: "Medicamento",
+      keywords: ["medicamento", "remedio"],
+      answer: "Medicamento é um produto farmacêutico elaborado com finalidade preventiva, diagnóstica, paliativa ou terapêutica. Geralmente contém um ou mais princípios ativos e excipientes."
+    },
+    {
+      title: "Fármaco",
+      keywords: ["farmaco"],
+      answer: "Fármaco é uma substância química que pode produzir uma ação biológica no organismo e ser utilizada como princípio ativo de um medicamento."
+    },
+    {
+      title: "Princípio ativo",
+      keywords: ["principio ativo", "substancia ativa"],
+      answer: "Princípio ativo é a substância responsável pelo efeito farmacológico principal de um medicamento."
+    },
+    {
+      title: "Excipientes",
+      keywords: ["excipiente", "excipientes"],
+      answer: "Excipientes são componentes utilizados na formulação dos medicamentos para auxiliar na fabricação, estabilidade, conservação, sabor ou administração. Não são o princípio ativo."
+    },
+    {
+      title: "Farmacocinética",
+      keywords: ["farmacocinetica", "adme"],
+      answer: "Farmacocinética estuda o que o organismo faz com o medicamento. É dividida em quatro etapas: absorção, distribuição, metabolismo e excreção (ADME)."
+    },
+    {
+      title: "Farmacodinâmica",
+      keywords: ["farmacodinamica", "mecanismo de acao"],
+      answer: "Farmacodinâmica estuda o que o medicamento faz no organismo, incluindo seus mecanismos de ação, efeitos e interação com receptores."
+    },
+    {
+      title: "Absorção",
+      keywords: ["absorcao"],
+      answer: "Absorção é o processo pelo qual o fármaco chega à circulação sanguínea a partir do local onde foi administrado."
+    },
+    {
+      title: "Distribuição",
+      keywords: ["distribuicao"],
+      answer: "Distribuição é o processo de transporte do fármaco pelo sangue até os tecidos e órgãos do organismo."
+    },
+    {
+      title: "Metabolismo",
+      keywords: ["metabolismo", "biotransformacao"],
+      answer: "Metabolismo é o conjunto de transformações químicas que o organismo realiza sobre substâncias, incluindo medicamentos. O fígado é um dos principais órgãos envolvidos."
+    },
+    {
+      title: "Excreção",
+      keywords: ["excrecao", "eliminacao"],
+      answer: "Excreção é a eliminação de substâncias do organismo. Os rins são importantes nesse processo, embora outras vias também possam participar."
+    },
+    {
+      title: "Biodisponibilidade",
+      keywords: ["biodisponibilidade"],
+      answer: "Biodisponibilidade representa a fração e a velocidade com que o princípio ativo alcança a circulação sistêmica em sua forma disponível."
+    },
+    {
+      title: "Meia-vida",
+      keywords: ["meia vida", "tempo de meia vida"],
+      answer: "Meia-vida é o tempo necessário para que a concentração de um fármaco no organismo seja reduzida à metade."
+    },
+    {
+      title: "Vias de administração",
+      keywords: ["vias de administracao", "via de administracao", "vias medicamentos"],
+      answer: "As vias de administração são os caminhos utilizados para introduzir medicamentos no organismo. Exemplos: oral, sublingual, intravenosa, intramuscular, subcutânea, tópica, inalatória e retal."
+    },
+    {
+      title: "Via oral",
+      keywords: ["via oral", "administracao oral"],
+      answer: "A via oral consiste na administração do medicamento pela boca, com posterior passagem pelo sistema digestório. É uma via bastante utilizada."
+    },
+    {
+      title: "Via intravenosa",
+      keywords: ["intravenosa", "via iv", "via endovenosa"],
+      answer: "A via intravenosa administra o medicamento diretamente na corrente sanguínea por meio de acesso venoso. Sua utilização exige avaliação e execução por profissional habilitado."
+    },
+    {
+      title: "Via intramuscular",
+      keywords: ["intramuscular", "via im"],
+      answer: "A via intramuscular administra medicamentos no tecido muscular. É utilizada em determinadas vacinas e formulações medicamentosas."
+    },
+    {
+      title: "Via subcutânea",
+      keywords: ["subcutanea", "via sc"],
+      answer: "A via subcutânea administra o medicamento no tecido localizado abaixo da pele. É utilizada em algumas formulações específicas."
+    },
+    {
+      title: "Via sublingual",
+      keywords: ["sublingual"],
+      answer: "A via sublingual consiste em colocar o medicamento sob a língua, permitindo sua absorção pela mucosa oral."
+    },
+    {
+      title: "Formas farmacêuticas",
+      keywords: ["formas farmaceuticas", "forma farmaceutica"],
+      answer: "Formas farmacêuticas são as apresentações físicas dos medicamentos. Exemplos: comprimidos, cápsulas, xaropes, soluções, suspensões, cremes, pomadas, géis e injetáveis."
+    },
+    {
+      title: "Comprimido",
+      keywords: ["comprimido", "comprimidos"],
+      answer: "Comprimido é uma forma farmacêutica sólida obtida pela compressão de pós ou grânulos, contendo princípio ativo e excipientes."
+    },
+    {
+      title: "Cápsula",
+      keywords: ["capsula", "capsulas"],
+      answer: "Cápsula é uma forma farmacêutica que contém o medicamento dentro de um invólucro, geralmente de gelatina ou material polimérico."
+    },
+    {
+      title: "Xarope",
+      keywords: ["xarope", "xaropes"],
+      answer: "Xarope é uma preparação farmacêutica líquida, geralmente viscosa e adocicada, que pode conter um ou mais princípios ativos."
+    },
+    {
+      title: "Suspensão",
+      keywords: ["suspensao"],
+      answer: "Suspensão é uma preparação líquida na qual partículas sólidas do princípio ativo estão dispersas no líquido. Algumas apresentações precisam ser agitadas antes do uso, conforme a bula."
+    },
+    {
+      title: "Solução",
+      keywords: ["solucao"],
+      answer: "Solução é uma preparação líquida homogênea na qual uma ou mais substâncias estão dissolvidas em um solvente."
+    },
+    {
+      title: "Creme",
+      keywords: ["creme", "cremes"],
+      answer: "Creme é uma preparação semissólida, geralmente utilizada sobre a pele ou mucosas, dependendo da formulação."
+    },
+    {
+      title: "Pomada",
+      keywords: ["pomada", "pomadas"],
+      answer: "Pomada é uma forma farmacêutica semissólida, geralmente destinada à aplicação na pele ou em determinadas mucosas."
+    },
+    {
+      title: "Gel",
+      keywords: ["gel", "géis"],
+      answer: "Gel é uma preparação semissólida formada por uma estrutura que mantém líquido disperso. Pode ser utilizada em aplicações tópicas."
+    },
+    {
+      title: "Dose terapêutica",
+      keywords: ["dose terapeutica"],
+      answer: "Dose terapêutica é a quantidade de medicamento destinada a produzir o efeito desejado dentro das condições de uso estabelecidas."
+    },
+    {
+      title: "Dose de ataque",
+      keywords: ["dose de ataque"],
+      answer: "Dose de ataque é uma estratégia farmacológica utilizada em situações específicas para alcançar mais rapidamente uma concentração desejada do medicamento no organismo. Sua definição depende de avaliação profissional."
+    },
+    {
+      title: "Dose de manutenção",
+      keywords: ["dose de manutencao"],
+      answer: "Dose de manutenção é aquela utilizada em um esquema terapêutico para manter determinada concentração do medicamento ao longo do tempo."
+    },
+    {
+      title: "Dose máxima",
+      keywords: ["dose maxima"],
+      answer: "Dose máxima é o limite de quantidade estabelecido para determinado medicamento em condições específicas. Não deve ser interpretada como uma recomendação individual de uso."
+    },
+    {
+      title: "Efeitos adversos",
+      keywords: ["efeitos adversos", "efeito adverso", "reacao adversa", "efeito colateral"],
+      answer: "Efeitos adversos são respostas indesejadas associadas ao uso de medicamentos. Sua ocorrência e gravidade variam conforme o medicamento e as características de cada pessoa."
+    },
+    {
+      title: "Contraindicação",
+      keywords: ["contraindicacao", "contraindicacoes"],
+      answer: "Contraindicação é uma situação em que determinado medicamento ou procedimento não deve ser utilizado devido a riscos específicos."
+    },
+    {
+      title: "Interação medicamentosa",
+      keywords: ["interacao medicamentosa", "interacoes medicamentosas"],
+      answer: "Interação medicamentosa ocorre quando um medicamento altera o efeito de outro ou sofre alteração por alimentos, bebidas ou outras substâncias."
+    },
+    {
+      title: "Toxicologia",
+      keywords: ["toxicologia"],
+      answer: "Toxicologia é a ciência que estuda os efeitos nocivos de substâncias químicas sobre os organismos vivos."
+    },
+    {
+      title: "Medicamento genérico",
+      keywords: ["generico", "medicamento generico"],
+      answer: "Medicamento genérico possui o mesmo princípio ativo, concentração, forma farmacêutica, via de administração e indicação do medicamento de referência correspondente, atendendo aos critérios regulatórios de equivalência."
+    },
+    {
+      title: "Medicamento similar",
+      keywords: ["similar", "medicamento similar"],
+      answer: "Medicamento similar contém o mesmo princípio ativo do medicamento de referência, com concentração, forma farmacêutica, via de administração e indicação correspondentes, conforme as regras regulatórias."
+    },
+    {
+      title: "Medicamento de referência",
+      keywords: ["referencia", "medicamento de referencia"],
+      answer: "Medicamento de referência é um produto inovador registrado na autoridade sanitária, utilizado como parâmetro para determinados estudos de equivalência."
+    },
+    {
+      title: "Agonista",
+      keywords: ["agonista", "agonistas"],
+      answer: "Agonista é uma substância que se liga a um receptor e o ativa, produzindo uma resposta biológica."
+    },
+    {
+      title: "Antagonista",
+      keywords: ["antagonista", "antagonistas"],
+      answer: "Antagonista é uma substância que se liga a um receptor e impede ou reduz a ação de um agonista."
+    },
+    {
+      title: "Receptores",
+      keywords: ["receptores", "receptor farmacologico"],
+      answer: "Receptores são estruturas celulares, geralmente proteínas, que reconhecem moléculas específicas e participam da transmissão de sinais biológicos."
+    },
+    {
+      title: "Farmacoterapia",
+      keywords: ["farmacoterapia"],
+      answer: "Farmacoterapia é o uso de medicamentos para prevenir, controlar ou tratar doenças, considerando benefícios, riscos e necessidades do paciente."
+    },
+    {
+      title: "Placebo",
+      keywords: ["placebo"],
+      answer: "Placebo é uma intervenção sem o princípio ativo específico que está sendo investigado. É utilizado em pesquisas para comparação de resultados."
+    },
+    {
+      title: "Antibióticos",
+      keywords: ["antibiotico", "antibioticos"],
+      answer: "Antibióticos são medicamentos utilizados para tratar determinadas infecções causadas por bactérias. Não são eficazes contra vírus e devem ser utilizados conforme orientação profissional."
+    },
+    {
+      title: "Analgésicos",
+      keywords: ["analgesico", "analgesicos"],
+      answer: "Analgésicos são medicamentos destinados ao alívio da dor. Existem diferentes classes, com mecanismos de ação e características distintas."
+    },
+    {
+      title: "Anti-inflamatórios",
+      keywords: ["anti inflamatorio", "anti inflamatorios", "antiinflamatorio"],
+      answer: "Anti-inflamatórios são medicamentos que atuam reduzindo processos inflamatórios. Algumas classes também apresentam efeitos analgésicos e antitérmicos."
+    },
+    {
+      title: "Antitérmicos",
+      keywords: ["antitermico", "antitermicos"],
+      answer: "Antitérmicos são medicamentos utilizados para reduzir a febre. A escolha depende de avaliação das condições individuais."
+    },
+    {
+      title: "Antissépticos",
+      keywords: ["antisseptico", "antissepticos"],
+      answer: "Antissépticos são substâncias utilizadas em tecidos vivos, como a pele, para reduzir ou controlar a presença de microrganismos."
+    },
+    {
+      title: "Anticoagulantes",
+      keywords: ["anticoagulante", "anticoagulantes"],
+      answer: "Anticoagulantes são medicamentos que interferem no processo de coagulação sanguínea, sendo utilizados em situações clínicas específicas."
+    },
+    {
+      title: "Bula",
+      keywords: ["bula", "bulas"],
+      answer: "A bula é um documento informativo que acompanha o medicamento. Apresenta informações como composição, indicações, contraindicações, advertências, reações adversas e orientações de uso."
+    },
+    {
+      title: "Tipos de medicamentos",
+      keywords: ["tipos de medicamentos", "classificacao dos medicamentos"],
+      answer: "Os medicamentos podem ser classificados de diferentes maneiras: quanto à origem, como naturais ou sintéticos; quanto à finalidade, como analgésicos e antibióticos; e quanto à regulamentação, como genéricos, similares e de referência."
+    },
+    {
+      title: "Ações dos medicamentos",
+      keywords: ["acoes dos medicamentos", "acao dos medicamentos", "efeitos dos medicamentos"],
+      answer: "Os medicamentos podem apresentar diferentes ações farmacológicas, como analgésica (alívio da dor), anti-inflamatória (redução da inflamação), antitérmica (redução da febre), antimicrobiana (ação contra microrganismos) e anti-hipertensiva (controle da pressão arterial)."
+    },
+    {
+      title: "Tipos de doses",
+      keywords: ["tipos de doses", "tipo de dose", "classificacao das doses"],
+      answer: "Na farmacologia, alguns tipos de dose incluem dose terapêutica, dose de ataque, dose de manutenção, dose máxima e dose tóxica. Cada conceito tem um significado próprio e depende das características do medicamento."
+    },
+
+    // ANATOMIA E FISIOLOGIA
+    {
+      title: "Anatomia humana",
+      area: "Anatomia e fisiologia",
+      keywords: ["anatomia", "anatomia humana", "estudo da anatomia"],
+      answer: "Anatomia humana é a área que estuda a estrutura do corpo, suas partes, órgãos, tecidos e a relação entre eles. Ela ajuda a compreender onde as estruturas estão localizadas e como se organizam."
+    },
+    {
+      title: "Fisiologia humana",
+      area: "Anatomia e fisiologia",
+      keywords: ["fisiologia", "fisiologia humana"],
+      answer: "Fisiologia humana estuda o funcionamento do organismo e de seus sistemas, como os sistemas cardiovascular, respiratório, digestório, nervoso e urinário."
+    },
+    {
+      title: "Células",
+      area: "Anatomia e fisiologia",
+      keywords: ["celula", "celulas", "celula humana"],
+      answer: "A célula é a unidade estrutural e funcional básica dos seres vivos. No corpo humano, diferentes tipos de células se especializam para desempenhar funções específicas."
+    },
+    {
+      title: "Tecidos do corpo humano",
+      area: "Anatomia e fisiologia",
+      keywords: ["tecidos", "tecidos do corpo", "tecidos humanos"],
+      answer: "Os principais tipos de tecido do corpo humano são: epitelial, conjuntivo, muscular e nervoso. Cada um possui características e funções próprias."
+    },
+    {
+      title: "Sistema cardiovascular",
+      area: "Anatomia e fisiologia",
+      keywords: ["sistema cardiovascular", "sistema circulatorio", "circulacao sanguinea"],
+      answer: "O sistema cardiovascular é formado pelo coração, sangue e vasos sanguíneos. Sua função é transportar oxigênio, nutrientes, hormônios e outras substâncias pelo organismo."
+    },
+    {
+      title: "Coração",
+      area: "Anatomia e fisiologia",
+      keywords: ["coracao", "anatomia do coracao"],
+      answer: "O coração é um órgão muscular que funciona como uma bomba, impulsionando o sangue para os pulmões e para os demais tecidos do corpo."
+    },
+    {
+      title: "Sistema respiratório",
+      area: "Anatomia e fisiologia",
+      keywords: ["sistema respiratorio", "respiracao", "aparelho respiratorio"],
+      answer: "O sistema respiratório realiza as trocas gasosas: permite a entrada de oxigênio no organismo e a eliminação de dióxido de carbono. Inclui estruturas como nariz, faringe, laringe, traqueia, brônquios e pulmões."
+    },
+    {
+      title: "Sistema digestório",
+      area: "Anatomia e fisiologia",
+      keywords: ["sistema digestorio", "aparelho digestivo", "digestao"],
+      answer: "O sistema digestório participa da ingestão, digestão e absorção dos nutrientes, além da eliminação dos resíduos. É composto por órgãos como boca, esôfago, estômago e intestinos."
+    },
+    {
+      title: "Sistema nervoso",
+      area: "Anatomia e fisiologia",
+      keywords: ["sistema nervoso", "neuronios", "neuronio"],
+      answer: "O sistema nervoso recebe, processa e transmite informações. É dividido principalmente em sistema nervoso central, formado pelo encéfalo e medula espinhal, e sistema nervoso periférico."
+    },
+    {
+      title: "Sistema urinário",
+      area: "Anatomia e fisiologia",
+      keywords: ["sistema urinario", "aparelho urinario", "rins"],
+      answer: "O sistema urinário contribui para a eliminação de resíduos e para o equilíbrio de água e sais no organismo. Seus principais órgãos são rins, ureteres, bexiga urinária e uretra."
+    },
+    {
+      title: "Homeostase",
+      area: "Anatomia e fisiologia",
+      keywords: ["homeostase", "equilibrio interno"],
+      answer: "Homeostase é a capacidade do organismo de manter condições internas relativamente estáveis, como temperatura, pH, glicemia e equilíbrio hídrico, mesmo diante de mudanças externas."
+    },
+
+    // MICROBIOLOGIA
+    {
+      title: "Microbiologia",
+      area: "Microbiologia",
+      keywords: ["microbiologia", "estudo dos microrganismos"],
+      answer: "Microbiologia é a ciência que estuda os microrganismos, incluindo bactérias, vírus, fungos, protozoários e outros agentes microscópicos."
+    },
+    {
+      title: "Microrganismos",
+      area: "Microbiologia",
+      keywords: ["microrganismo", "microrganismos", "microbios"],
+      answer: "Microrganismos são seres ou agentes microscópicos. Alguns podem causar doenças, enquanto muitos são importantes para o ambiente, para os alimentos e para o funcionamento do corpo humano."
+    },
+    {
+      title: "Bactérias",
+      area: "Microbiologia",
+      keywords: ["bacteria", "bacterias"],
+      answer: "Bactérias são organismos unicelulares procariontes. Podem viver em diversos ambientes; algumas são benéficas e outras podem causar infecções."
+    },
+    {
+      title: "Vírus",
+      area: "Microbiologia",
+      keywords: ["virus", "virus biologico"],
+      answer: "Vírus são agentes infecciosos acelulares que precisam utilizar estruturas de uma célula hospedeira para se multiplicar. Antibióticos não atuam contra vírus."
+    },
+    {
+      title: "Fungos",
+      area: "Microbiologia",
+      keywords: ["fungo", "fungos", "micologia"],
+      answer: "Fungos são organismos eucariontes, como leveduras e bolores. Alguns podem provocar micoses, enquanto outros são utilizados na produção de alimentos e medicamentos."
+    },
+    {
+      title: "Protozoários",
+      area: "Microbiologia",
+      keywords: ["protozoario", "protozoarios"],
+      answer: "Protozoários são organismos eucariontes geralmente unicelulares. Algumas espécies podem causar doenças, como malária e amebíase."
+    },
+    {
+      title: "Microbiota humana",
+      area: "Microbiologia",
+      keywords: ["microbiota", "microbiota humana", "flora intestinal"],
+      answer: "Microbiota humana é o conjunto de microrganismos que habitam diferentes regiões do corpo. A microbiota intestinal, por exemplo, participa de processos digestivos e da interação com o sistema imunológico."
+    },
+    {
+      title: "Infecção",
+      area: "Microbiologia",
+      keywords: ["infeccao", "infeccoes"],
+      answer: "Infecção ocorre quando um agente infeccioso entra no organismo e se multiplica. Nem toda presença de microrganismos significa doença; isso depende de fatores do agente e do hospedeiro."
+    },
+    {
+      title: "Antimicrobianos",
+      area: "Microbiologia",
+      keywords: ["antimicrobiano", "antimicrobianos"],
+      answer: "Antimicrobianos são substâncias ou medicamentos que atuam contra microrganismos. O termo abrange diferentes grupos, como antibacterianos, antifúngicos e antivirais."
+    },
+    {
+      title: "Resistência bacteriana",
+      area: "Microbiologia",
+      keywords: ["resistencia bacteriana", "resistencia aos antibioticos", "bacterias resistentes"],
+      answer: "Resistência bacteriana acontece quando bactérias desenvolvem ou adquirem características que permitem sobreviver à ação de determinados antibióticos. O uso inadequado desses medicamentos contribui para o problema."
+    },
+    {
+      title: "Higienização das mãos",
+      area: "Microbiologia",
+      keywords: ["higienizacao das maos", "lavagem das maos", "higiene das maos"],
+      answer: "A higienização das mãos é uma medida essencial para reduzir a transmissão de microrganismos. Em serviços de saúde, deve seguir os protocolos adequados ao tipo de atividade."
+    },
+    {
+      title: "Esterilização e desinfecção",
+      area: "Microbiologia",
+      keywords: ["esterilizacao", "desinfeccao", "diferenca entre esterilizacao e desinfeccao"],
+      answer: "Esterilização é um processo destinado a eliminar todas as formas de vida microbiana, inclusive esporos. Desinfecção reduz ou inativa muitos microrganismos em objetos e superfícies, mas não garante necessariamente a eliminação de esporos."
+    },
+
+    // QUÍMICA FARMACÊUTICA
+    {
+      title: "Química farmacêutica",
+      area: "Química farmacêutica",
+      keywords: ["quimica farmaceutica", "quimica medicinal"],
+      answer: "Química farmacêutica estuda o planejamento, a síntese, a identificação e as relações entre a estrutura química de substâncias e suas atividades biológicas, contribuindo para o desenvolvimento de fármacos."
+    },
+    {
+      title: "Estrutura química",
+      area: "Química farmacêutica",
+      keywords: ["estrutura quimica", "estrutura molecular"],
+      answer: "Estrutura química descreve como os átomos estão organizados e ligados em uma molécula. Essa organização influencia propriedades como solubilidade, estabilidade e interação com alvos biológicos."
+    },
+    {
+      title: "Grupos funcionais",
+      area: "Química farmacêutica",
+      keywords: ["grupos funcionais", "grupo funcional"],
+      answer: "Grupos funcionais são conjuntos específicos de átomos que conferem características químicas às moléculas. Exemplos incluem hidroxila, carbonila, carboxila e amina."
+    },
+    {
+      title: "Solubilidade",
+      area: "Química farmacêutica",
+      keywords: ["solubilidade", "solubilidade de farmacos"],
+      answer: "Solubilidade é a capacidade de uma substância se dissolver em determinado solvente. É uma propriedade importante para a formulação e para a disponibilidade de um fármaco."
+    },
+    {
+      title: "pH",
+      area: "Química farmacêutica",
+      keywords: ["ph", "potencial hidrogenionico"],
+      answer: "pH é uma medida relacionada à acidez ou basicidade de uma solução. Em produtos farmacêuticos, pode influenciar estabilidade, solubilidade e compatibilidade com tecidos."
+    },
+    {
+      title: "Ácidos e bases",
+      area: "Química farmacêutica",
+      keywords: ["acidos e bases", "acido", "base quimica"],
+      answer: "Ácidos e bases são classes de substâncias definidas por seu comportamento químico. O grau de ionização de muitos fármacos depende do pH do meio e influencia sua distribuição e solubilidade."
+    },
+    {
+      title: "Isomeria",
+      area: "Química farmacêutica",
+      keywords: ["isomeria", "isomeros"],
+      answer: "Isomeria ocorre quando substâncias possuem a mesma fórmula molecular, mas diferem na organização dos átomos. Em medicamentos, diferentes isômeros podem apresentar propriedades e atividades biológicas distintas."
+    },
+    {
+      title: "Quiralidade",
+      area: "Química farmacêutica",
+      keywords: ["quiralidade", "molecula quiral", "enantiómeros", "enantiomeros"],
+      answer: "Quiralidade é uma propriedade de moléculas cuja imagem no espelho não pode ser sobreposta à estrutura original. Enantiômeros podem interagir de maneira diferente com alvos biológicos."
+    },
+    {
+      title: "Relação estrutura-atividade",
+      area: "Química farmacêutica",
+      keywords: ["relacao estrutura atividade", "rea", "estrutura atividade"],
+      answer: "A relação estrutura-atividade estuda como mudanças na estrutura química de uma molécula podem alterar sua atividade biológica. Esse conhecimento auxilia a pesquisa e o aperfeiçoamento de candidatos a fármacos."
+    },
+    {
+      title: "Estabilidade de medicamentos",
+      area: "Química farmacêutica",
+      keywords: ["estabilidade", "estabilidade dos medicamentos", "degradacao de farmacos"],
+      answer: "Estabilidade de medicamentos é a capacidade de manter características de qualidade dentro de limites estabelecidos durante determinado período e sob condições definidas. Luz, temperatura, umidade e pH podem influenciar a estabilidade."
+    },
+    {
+      title: "Síntese orgânica",
+      area: "Química farmacêutica",
+      keywords: ["sintese organica", "sintese quimica"],
+      answer: "Síntese orgânica é o conjunto de métodos utilizados para construir moléculas à base de carbono por meio de reações químicas. É uma ferramenta importante na pesquisa e produção de substâncias farmacêuticas."
+    },
+
+    // FITOTERAPIA
+    {
+      title: "Fitoterapia",
+      area: "Fitoterapia",
+      keywords: ["fitoterapia", "terapia com plantas"],
+      answer: "Fitoterapia é a prática terapêutica que utiliza plantas medicinais e produtos obtidos delas, com finalidade de prevenção ou tratamento, respeitando evidências científicas, qualidade, segurança e regulamentação."
+    },
+    {
+      title: "Plantas medicinais",
+      area: "Fitoterapia",
+      keywords: ["planta medicinal", "plantas medicinais"],
+      answer: "Plantas medicinais são espécies vegetais que contêm substâncias que podem apresentar atividade biológica. A identificação correta, a qualidade e o uso orientado são fundamentais para reduzir riscos."
+    },
+    {
+      title: "Fitoterápico",
+      area: "Fitoterapia",
+      keywords: ["fitoterapico", "fitoterapicos", "medicamento fitoterapico"],
+      answer: "Medicamento fitoterápico é obtido com matérias-primas ativas vegetais e passa por requisitos de qualidade, segurança e eficácia previstos na regulamentação. Não é sinônimo de qualquer preparação caseira de plantas."
+    },
+    {
+      title: "Droga vegetal",
+      area: "Fitoterapia",
+      keywords: ["droga vegetal", "drogas vegetais"],
+      answer: "Droga vegetal é a planta medicinal, ou parte dela, após processos como coleta, estabilização e secagem, podendo estar íntegra, rasurada, triturada ou pulverizada."
+    },
+    {
+      title: "Princípios ativos vegetais",
+      area: "Fitoterapia",
+      keywords: ["principios ativos vegetais", "compostos vegetais", "metabolitos secundarios"],
+      answer: "Plantas podem produzir substâncias como alcaloides, flavonoides, taninos, terpenos e saponinas. Esses compostos apresentam diferentes propriedades químicas e possíveis atividades biológicas."
+    },
+    {
+      title: "Alcaloides",
+      area: "Fitoterapia",
+      keywords: ["alcaloide", "alcaloides"],
+      answer: "Alcaloides são compostos naturais nitrogenados encontrados em diversas plantas. Alguns apresentam atividade farmacológica importante e também podem oferecer riscos, dependendo da substância e da exposição."
+    },
+    {
+      title: "Flavonoides",
+      area: "Fitoterapia",
+      keywords: ["flavonoide", "flavonoides"],
+      answer: "Flavonoides são compostos fenólicos encontrados em muitas plantas. São estudados por diferentes atividades biológicas, incluindo ações antioxidantes em modelos experimentais."
+    },
+    {
+      title: "Taninos",
+      area: "Fitoterapia",
+      keywords: ["tanino", "taninos"],
+      answer: "Taninos são compostos vegetais fenólicos capazes de se ligar a proteínas. Estão presentes em várias plantas e contribuem para características como adstringência."
+    },
+    {
+      title: "Óleos essenciais",
+      area: "Fitoterapia",
+      keywords: ["oleos essenciais", "oleo essencial"],
+      answer: "Óleos essenciais são misturas concentradas de compostos voláteis produzidos por plantas. Sua composição varia conforme a espécie e fatores de cultivo; podem causar irritação ou outros efeitos indesejados se usados incorretamente."
+    },
+    {
+      title: "Interações com plantas medicinais",
+      area: "Fitoterapia",
+      keywords: ["interacao fitoterapica", "interacoes com plantas medicinais", "interacao entre fitoterapicos e medicamentos"],
+      answer: "Plantas medicinais e fitoterápicos podem interagir com medicamentos, alimentos e condições de saúde. Por isso, é importante informar ao profissional de saúde todos os produtos utilizados."
+    },
+    {
+      title: "Qualidade de fitoterápicos",
+      area: "Fitoterapia",
+      keywords: ["qualidade dos fitoterapicos", "controle de qualidade vegetal"],
+      answer: "O controle de qualidade de fitoterápicos considera a identificação da espécie, pureza, teor de constituintes, contaminantes, armazenamento e padronização. A aparência natural não garante segurança ou eficácia."
+    },
+    {
+      title: "Uso seguro de plantas medicinais",
+      area: "Fitoterapia",
+      keywords: ["uso seguro de plantas medicinais", "riscos das plantas medicinais"],
+      answer: "Produtos vegetais também podem causar efeitos adversos, alergias e interações. Não se deve presumir que uma planta é segura por ser natural, nem substituir tratamentos prescritos sem orientação profissional."
+    },
+
+    {
+      title: "Farmácia",
+      keywords: ["farmacia", "ciencias farmaceuticas"],
+      answer: "A farmácia é uma área da saúde dedicada ao estudo, desenvolvimento, produção, controle e uso seguro de medicamentos, além da orientação sobre cuidados relacionados à saúde."
+    }
+  ];
+
+  // RESPOSTAS ESPECIAIS
+
+  function specialAnswer(question) {
+    const q = normalize(question);
+
+    if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)$/.test(q)) {
+      return "Olá! Seja bem-vindo ao Farmainfo. 💊\n\nPosso ajudar com farmacologia, anatomia e fisiologia, microbiologia, química farmacêutica e fitoterapia. O que você gostaria de estudar?";
+    }
+
+    if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+      return "Por nada! 💚 Estou aqui para ajudar nos seus estudos de ciências da saúde.";
+    }
+
+    if (q.includes("quem e voce") || q.includes("o que e o farmainfo")) {
+      return "Sou o Farmainfo, um assistente educacional que reúne conteúdos de farmacologia, anatomia e fisiologia, microbiologia, química farmacêutica e fitoterapia.";
+    }
+
+    return null;
+  }
+
+  // BUSCA DE RESPOSTAS
+
+  function getAnswer(question) {
+    const q = normalize(question);
+
+    const special = specialAnswer(question);
+    if (special) return special;
+
+    let best = null;
+    let scoreBest = 0;
+
+    knowledge.forEach(item => {
+      let score = 0;
+
+      item.keywords.forEach(keyword => {
+        const key = normalize(keyword);
+        if (!key) return;
+
+        // Prioriza expressões completas e evita correspondências parciais
+        // acidentais, especialmente em palavras curtas como "gel" ou "ph".
+        const paddedQuestion = " " + q + " ";
+        if (paddedQuestion.includes(" " + key + " ")) {
+          score += key.split(" ").length * 3 + key.length;
+        } else if (key.length >= 5 && q.includes(key)) {
+          score += key.split(" ").length + 1;
+        }
+      });
+
+      // Uma pergunta que menciona explicitamente uma área pode priorizar
+      // os conteúdos dessa área, sem excluir conceitos de outras áreas.
+      if (item.area && q.includes(normalize(item.area))) score += 4;
+
+      if (score > scoreBest) {
+        scoreBest = score;
+        best = item;
+      }
+    });
+
+    if (best && scoreBest > 0) {
+      return best.answer;
+    }
+
+    return "Ainda não encontrei uma explicação específica para essa pergunta na minha base de conhecimentos. 💊\n\nTente usar um termo mais específico, como sistema cardiovascular, bactérias, resistência bacteriana, solubilidade, fitoterápicos, farmacocinética ou formas farmacêuticas.";
+  }
+
+  // ELEMENTOS DO HTML
+
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("userInput");
+  const messages = document.getElementById("messages");
+  const welcome = document.getElementById("welcome");
+  const newChat = document.getElementById("newChat");
+  const themeBtn = document.getElementById("themeBtn");
+
+  let typingElement = null;
+
+  // ADICIONAR MENSAGENS
+
+  function addMessage(type, text) {
+    const message = document.createElement("div");
+    message.className = "message " + type;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = type === "user" ? "U" : "💊";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    message.appendChild(avatar);
+    message.appendChild(bubble);
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // INDICADOR DE DIGITAÇÃO
+
+  function showTyping() {
+    typingElement = document.createElement("div");
+    typingElement.className = "typing";
+    typingElement.textContent = "Farmainfo está preparando uma resposta...";
+    messages.appendChild(typingElement);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // ENVIAR PERGUNTA
+
+  function sendQuestion(question) {
+    const pergunta = question.trim();
+
+    if (!pergunta) return;
+
+    welcome.style.display = "none";
+
+    addMessage("user", pergunta);
+    showTyping();
+
+    input.value = "";
+
+    setTimeout(() => {
+      if (typingElement) {
+        typingElement.remove();
+        typingElement = null;
+      }
+
+      const resposta = getAnswer(pergunta);
+      addMessage("bot", resposta);
+    }, 450);
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendQuestion(input.value);
+    input.focus();
+  });
+
+  // SUGESTÕES INICIAIS
+
+  document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+      sendQuestion(button.dataset.question);
+    });
+  });
+
+  // NOVA CONVERSA
+
+  newChat.addEventListener("click", () => {
+    messages.innerHTML = "";
+    messages.appendChild(welcome);
+    welcome.style.display = "block";
+    input.value = "";
+    input.focus();
+  });
+
+  // MODO ESCURO E CLARO
+
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    themeBtn.innerHTML = document.body.classList.contains("dark")
+      ? "☀ <span>Modo claro</span>"
+      : "☾ <span>Alternar tema</span>";
+  });
+
+  // NAVEGAÇÃO
+
+  const chatTab = document.getElementById("chatTab");
+  const libraryTab = document.getElementById("libraryTab");
+  const chatView = document.getElementById("chatView");
+  const libraryView = document.getElementById("libraryView");
+
+  chatTab.addEventListener("click", () => {
+    chatView.style.display = "flex";
+    libraryView.style.display = "none";
+    chatTab.classList.add("active");
+    libraryTab.classList.remove("active");
+  });
+
+  libraryTab.addEventListener("click", () => {
+    chatView.style.display = "none";
+    libraryView.style.display = "block";
+    libraryTab.classList.add("active");
+    chatTab.classList.remove("active");
+    renderLibrary();
+  });
+
+  // BIBLIOTECA DE CONCEITOS
+
+  const conceptGrid = document.getElementById("conceptGrid");
+  const librarySearch = document.getElementById("librarySearch");
+  const libraryFilter = document.getElementById("libraryFilter");
+
+  function renderLibrary(filter = librarySearch.value) {
+    conceptGrid.innerHTML = "";
+    const selectedArea = libraryFilter.value;
+
+    const filtered = knowledge.filter(item => {
+      const itemArea = item.area || "Farmacologia";
+      const matchesArea = selectedArea === "Todas" || itemArea === selectedArea;
+      const term = normalize(filter);
+      const matchesText = !term ||
+        normalize(item.title).includes(term) ||
+        normalize(item.answer).includes(term) ||
+        (item.keywords || []).some(keyword => normalize(keyword).includes(term));
+      return matchesArea && matchesText;
+    });
+
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "concept-card";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const area = document.createElement("p");
+      area.textContent = item.area || "Farmacologia";
+      area.style.color = "var(--gold)";
+      area.style.fontWeight = "800";
+      area.style.fontSize = "11px";
+      area.style.marginBottom = "7px";
+
+      const description = document.createElement("p");
+      description.textContent = item.answer;
+
+      card.appendChild(area);
+      card.appendChild(title);
+      card.appendChild(description);
+
+      card.addEventListener("click", () => {
+        libraryView.style.display = "none";
+        chatView.style.display = "flex";
+        libraryTab.classList.remove("active");
+        chatTab.classList.add("active");
+        welcome.style.display = "none";
+        addMessage("user", "O que é " + item.title + "?");
+        addMessage("bot", item.answer);
+      });
+
+      conceptGrid.appendChild(card);
+    });
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "Nenhum conceito encontrado.";
+      conceptGrid.appendChild(empty);
+    }
+  }
+
+  librarySearch.addEventListener("input", () => {
+    renderLibrary(librarySearch.value);
+  });
+
+  libraryFilter.addEventListener("change", () => {
+    renderLibrary(librarySearch.value);
+  });
+
+  console.log("Farmainfo iniciado com sucesso!");
+</script>
+</body>
+</html>
