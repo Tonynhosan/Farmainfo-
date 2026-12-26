@@ -1299,6 +1299,8 @@
   }
 
   // ELEMENTOS DO HTML
+  // CONEXÃO COM A INTELIGÊNCIA ARTIFICIAL
+const API_URL = "https://farmainfo-ia.tony-davi-222.workers.dev/";
 
   const form = document.getElementById("chatForm");
   const input = document.getElementById("userInput");
@@ -1342,85 +1344,67 @@
 
   // ENVIAR PERGUNTA
 
-  function sendQuestion(question) {
-    const pergunta = question.trim();
+async function sendQuestion(question) {
+  const pergunta = question.trim();
 
-    if (!pergunta) return;
+  if (!pergunta) return;
 
-    welcome.style.display = "none";
+  welcome.style.display = "none";
 
-    addMessage("user", pergunta);
-    showTyping();
+  addMessage("user", pergunta);
+  showTyping();
 
-    input.value = "";
+  input.value = "";
+  input.disabled = true;
 
-    setTimeout(() => {
-      if (typingElement) {
-        typingElement.remove();
-        typingElement = null;
-      }
+  const sendBtn = document.getElementById("sendBtn");
+  sendBtn.disabled = true;
 
-      const resposta = getAnswer(pergunta);
-      addMessage("bot", resposta);
-    }, 450);
-  }
-
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
-    sendQuestion(input.value);
-    input.focus();
-  });
-
-  // SUGESTÕES INICIAIS
-
-  document.querySelectorAll(".suggestion").forEach(button => {
-    button.addEventListener("click", () => {
-      sendQuestion(button.dataset.question);
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: pergunta
+      })
     });
-  });
 
-  // NOVA CONVERSA
+    const data = await response.json();
 
-  newChat.addEventListener("click", () => {
-    messages.innerHTML = "";
-    messages.appendChild(welcome);
-    welcome.style.display = "block";
-    input.value = "";
+    if (!response.ok || data.status !== "success" || !data.resposta) {
+      throw new Error(data.erro || "Erro ao gerar resposta.");
+    }
+
+    if (typingElement) {
+      typingElement.remove();
+      typingElement = null;
+    }
+
+    addMessage("bot", data.resposta);
+
+  } catch (error) {
+    console.error("Erro no Farmainfo IA:", error);
+
+    if (typingElement) {
+      typingElement.remove();
+      typingElement = null;
+    }
+
+    addMessage(
+      "bot",
+      "Não consegui conectar à inteligência artificial neste momento. 💊\n\nVerifique sua conexão ou tente novamente mais tarde."
+    );
+
+  } finally {
+    input.disabled = false;
+    sendBtn.disabled = false;
     input.focus();
-  });
+  }
+}
 
-  // MODO ESCURO E CLARO
-
-  themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    themeBtn.innerHTML = document.body.classList.contains("dark")
-      ? "☀ <span>Modo claro</span>"
-      : "☾ <span>Alternar tema</span>";
-  });
-
-  // NAVEGAÇÃO
-
-  const chatTab = document.getElementById("chatTab");
-  const libraryTab = document.getElementById("libraryTab");
-  const chatView = document.getElementById("chatView");
-  const libraryView = document.getElementById("libraryView");
-
-  chatTab.addEventListener("click", () => {
-    chatView.style.display = "flex";
-    libraryView.style.display = "none";
-    chatTab.classList.add("active");
-    libraryTab.classList.remove("active");
-  });
-
-  libraryTab.addEventListener("click", () => {
-    chatView.style.display = "none";
-    libraryView.style.display = "block";
-    libraryTab.classList.add("active");
-    chatTab.classList.remove("active");
-    renderLibrary();
-  });
-
+  
   // BIBLIOTECA DE CONCEITOS
 
   const conceptGrid = document.getElementById("conceptGrid");
