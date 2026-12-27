@@ -1308,6 +1308,10 @@ const API_URL = "https://farmainfo-ia.tony-davi-222.workers.dev/";
   const welcome = document.getElementById("welcome");
   const newChat = document.getElementById("newChat");
   const themeBtn = document.getElementById("themeBtn");
+  const chatView = document.getElementById("chatView");
+const libraryView = document.getElementById("libraryView");
+const chatTab = document.getElementById("chatTab");
+const libraryTab = document.getElementById("libraryTab");
 
   let typingElement = null;
 
@@ -1453,8 +1457,7 @@ async function sendQuestion(question) {
         libraryTab.classList.remove("active");
         chatTab.classList.add("active");
         welcome.style.display = "none";
-        addMessage("user", "O que é " + item.title + "?");
-        addMessage("bot", item.answer);
+      sendQuestion("O que é " + item.title + "?");
       });
 
       conceptGrid.appendChild(card);
@@ -1474,6 +1477,65 @@ async function sendQuestion(question) {
   libraryFilter.addEventListener("change", () => {
     renderLibrary(librarySearch.value);
   });
+  // ENVIO DE PERGUNTAS PELO FORMULÁRIO
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  sendQuestion(input.value);
+});
+
+// ENVIO PELAS SUGESTÕES
+document.querySelectorAll(".suggestion").forEach(button => {
+  button.addEventListener("click", () => {
+    const question = button.dataset.question;
+    sendQuestion(question);
+  });
+});
+
+// ABRIR ASSISTENTE
+chatTab.addEventListener("click", () => {
+  libraryView.style.display = "none";
+  chatView.style.display = "flex";
+
+  libraryTab.classList.remove("active");
+  chatTab.classList.add("active");
+});
+
+// ABRIR BIBLIOTECA
+libraryTab.addEventListener("click", () => {
+  chatView.style.display = "none";
+  libraryView.style.display = "block";
+
+  chatTab.classList.remove("active");
+  libraryTab.classList.add("active");
+
+  renderLibrary();
+});
+
+// NOVA CONVERSA
+newChat.addEventListener("click", () => {
+  messages.querySelectorAll(".message, .typing").forEach(element => {
+    element.remove();
+  });
+
+  welcome.style.display = "";
+  input.value = "";
+
+  chatView.style.display = "flex";
+  libraryView.style.display = "none";
+
+  libraryTab.classList.remove("active");
+  chatTab.classList.add("active");
+
+  input.focus();
+});
+
+// ALTERNAR TEMA
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
+
+// INICIALIZAR BIBLIOTECA
+renderLibrary();
 
   console.log("Farmainfo iniciado com sucesso!");
 </script>
