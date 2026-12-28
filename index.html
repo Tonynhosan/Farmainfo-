@@ -328,16 +328,15 @@
     }
 
     .bubble {
-      .bubble .term-highlight {
-  color: var(--green);
-  font-weight: 800;
+     .bubble {
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: var(--surface);
+  line-height: 1.7;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-
-.bubble .term-highlight.gold {
-  color: var(--gold);
-}
-      
-/* DESTAQUE INTELIGENTE DE TERMOS */
 
 .bubble .term-green {
   color: var(--green);
@@ -348,27 +347,6 @@
   color: var(--gold);
   font-weight: 800;
 }
-
-      padding: 13px 16px;
-      border-radius: 15px;
-      background: var(--surface);
-      line-height: 1.7;
-      font-size: 14px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .message.user .bubble {
-      background: var(--user);
-      border: 1px solid var(--border);
-    }
-
-    .typing {
-      color: var(--muted);
-      font-size: 13px;
-      padding: 8px;
-    }
-
     /* CAMPO DE PERGUNTAS */
 
     .input-area {
@@ -692,106 +670,7 @@
   }
 
   const knowledge = [
-    
-function renderHighlightedText(element, text) {
-  const terms = [];
-
-  knowledge.forEach(item => {
-    if (item.title) {
-      terms.push({
-        term: item.title,
-        gold: ["Química farmacêutica", "Fitoterapia"].includes(item.area)
-      });
-    }
-
-    (item.keywords || []).forEach(keyword => {
-      if (keyword.length >= 4) {
-        terms.push({
-          term: keyword,
-          gold: ["Química farmacêutica", "Fitoterapia"].includes(item.area)
-        });
-      }
-    });
-  });
-
-  const normalized = value => value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-
-  const original = text;
-  const normalizedText = normalized(original);
-  const map = [];
-
-  let position = 0;
-
-  for (const char of original) {
-    const part = normalized(char);
-
-    for (let i = 0; i < part.length; i++) {
-      map.push(position);
-    }
-
-    position += char.length;
-  }
-
-  const matches = [];
-
-  terms
-    .sort((a, b) => b.term.length - a.term.length)
-    .forEach(item => {
-      const term = normalized(item.term);
-      let index = 0;
-
-      while ((index = normalizedText.indexOf(term, index)) !== -1) {
-        const start = map[index];
-        const end = map[index + term.length];
-
-        if (start !== undefined && end !== undefined) {
-          matches.push({
-            start,
-            end: end + 1,
-            gold: item.gold
-          });
-        }
-
-        index += term.length;
-      }
-    });
-
-  matches.sort((a, b) => a.start - b.start);
-
-  const fragment = document.createDocumentFragment();
-  let cursor = 0;
-
-  matches.forEach(match => {
-    if (match.start < cursor) return;
-
-    fragment.appendChild(
-      document.createTextNode(original.slice(cursor, match.start))
-    );
-
-    const span = document.createElement("span");
-
-    span.className = "term-highlight" +
-      (match.gold ? " gold" : "");
-
-    span.textContent = original.slice(cursor, match.start) === ""
-      ? original.slice(match.start, match.end)
-      : original.slice(match.start, match.end);
-
-    fragment.appendChild(span);
-    cursor = match.end;
-  });
-
-  fragment.appendChild(
-    document.createTextNode(original.slice(cursor))
-  );
-
-  element.replaceChildren(fragment);
-}
-
-    {
+     {
       title: "Farmacologia",
       keywords: ["farmacologia", "estudo dos medicamentos"],
       answer: "A farmacologia é a ciência que estuda os medicamentos e suas interações com os organismos vivos. Ela investiga seus efeitos, mecanismos de ação, aplicações e possíveis reações."
@@ -1521,9 +1400,6 @@ function renderHighlightedText(element, text) {
     const bubble = document.createElement("div");
     bubble.className = "bubble";
     if (type === "bot") {
-  renderHighlightedText(bubble, text);
-} else {
-  if (type === "bot") {
   renderHighlightedText(bubble, text);
 } else {
   bubble.textContent = text;
