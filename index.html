@@ -328,6 +328,19 @@
     }
 
     .bubble {
+      
+/* DESTAQUE INTELIGENTE DE TERMOS */
+
+.bubble .term-green {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.bubble .term-gold {
+  color: var(--gold);
+  font-weight: 800;
+}
+
       padding: 13px 16px;
       border-radius: 15px;
       background: var(--surface);
@@ -1314,6 +1327,79 @@ const chatTab = document.getElementById("chatTab");
 const libraryTab = document.getElementById("libraryTab");
 
   let typingElement = null;
+  
+// SISTEMA AUTOMÁTICO DE DESTAQUE
+
+function renderHighlightedText(element, text) {
+  const terms = new Map();
+
+  knowledge.forEach(item => {
+    const isGold =
+      item.area === "Química farmacêutica" ||
+      item.area === "Fitoterapia";
+
+    [item.title, ...(item.keywords || [])].forEach(term => {
+      const cleanTerm = term.trim();
+
+      if (cleanTerm.length >= 4 || cleanTerm.toLowerCase() === "gel") {
+        if (!terms.has(cleanTerm)) {
+          terms.set(cleanTerm, isGold ? "term-gold" : "term-green");
+        }
+      }
+    });
+  });
+
+  const sortedTerms = [...terms.keys()]
+    .sort((a, b) => b.length - a.length);
+
+  if (!sortedTerms.length) {
+    element.textContent = text;
+    return;
+  }
+
+  const escapeRegex = value =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const pattern = new RegExp(
+    "(^|[^A-Za-zÀ-ÿ0-9_])(" +
+    sortedTerms.map(escapeRegex).join("|") +
+    ")(?=$|[^A-Za-zÀ-ÿ0-9_])",
+    "gi"
+  );
+
+  let lastIndex = 0;
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    const prefix = match[1];
+    const term = match[2];
+
+    const start = match.index;
+    const termStart = start + prefix.length;
+
+    element.appendChild(
+      document.createTextNode(text.slice(lastIndex, termStart))
+    );
+
+    const span = document.createElement("span");
+
+    const originalTerm = sortedTerms.find(
+      item => item.toLowerCase() === term.toLowerCase()
+    );
+
+    span.className = terms.get(originalTerm);
+    span.textContent = term;
+
+    element.appendChild(span);
+
+    lastIndex = termStart + term.length;
+  }
+
+  element.appendChild(
+    document.createTextNode(text.slice(lastIndex))
+  );
+}
+
 
   // ADICIONAR MENSAGENS
 
@@ -1327,8 +1413,11 @@ const libraryTab = document.getElementById("libraryTab");
 
     const bubble = document.createElement("div");
     bubble.className = "bubble";
-    bubble.textContent = text;
-
+    if (type === "bot") {
+  renderHighlightedText(bubble, text);
+} else {
+  bubble.textContent = text;
+}
     message.appendChild(avatar);
     message.appendChild(bubble);
 
