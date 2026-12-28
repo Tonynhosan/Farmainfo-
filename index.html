@@ -328,15 +328,8 @@
     }
 
     .bubble {
-     .bubble {
-  padding: 13px 16px;
-  border-radius: 15px;
-  background: var(--surface);
-  line-height: 1.7;
-  font-size: 14px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+      
+/* DESTAQUE INTELIGENTE DE TERMOS */
 
 .bubble .term-green {
   color: var(--green);
@@ -347,6 +340,27 @@
   color: var(--gold);
   font-weight: 800;
 }
+
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: var(--surface);
+      line-height: 1.7;
+      font-size: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .message.user .bubble {
+      background: var(--user);
+      border: 1px solid var(--border);
+    }
+
+    .typing {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px;
+    }
+
     /* CAMPO DE PERGUNTAS */
 
     .input-area {
@@ -670,7 +684,7 @@
   }
 
   const knowledge = [
-     {
+    {
       title: "Farmacologia",
       keywords: ["farmacologia", "estudo dos medicamentos"],
       answer: "A farmacologia é a ciência que estuda os medicamentos e suas interações com os organismos vivos. Ela investiga seus efeitos, mecanismos de ação, aplicações e possíveis reações."
@@ -1403,7 +1417,6 @@ function renderHighlightedText(element, text) {
   renderHighlightedText(bubble, text);
 } else {
   bubble.textContent = text;
-}
 }
     message.appendChild(avatar);
     message.appendChild(bubble);
