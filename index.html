@@ -145,20 +145,7 @@ body.dark {
   cursor: pointer;
   font-weight: 800;
 }
-.study-button {
-  border: none;
-  background: var(--green);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 900;
-  transition: .2s;
-}
 
-.study-button:hover {
-  background: var(--green-dark);
-}
 
 /* ÁREA PRINCIPAL */
 
@@ -170,6 +157,24 @@ body.dark {
   flex-direction: column;
   background: var(--bg);
 }
+    
+.study-button {
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.study-button:hover {
+  background: var(--green-dark);
+}
+    
     /* CONVERSA */
 
 .chat-view {
@@ -1034,10 +1039,7 @@ body.dark {
         padding: 12px 0;
       }
 
-      .theme-button {
-        padding: 12px 0;
-        font-size: 18px;
-      }
+      
 
       .topbar {
         padding: 0 16px;
@@ -1048,6 +1050,14 @@ body.dark {
         padding: 0 14px;
       }
 
+.theme-button {
+  padding: 7px 9px;
+  font-size: 15px;
+  border-radius: 9px;
+  min-width: 34px;
+  height: 34px;
+}
+      
       .messages {
         padding: 22px 0;
       }
