@@ -2223,6 +2223,36 @@ chatTab.addEventListener("click", () => {
   libraryTab.classList.remove("active");
   chatTab.classList.add("active");
 });
+  
+  // MENU MOBILE
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+  const mobileStudyBtn = document.getElementById("mobileStudyBtn");
+
+  // ABRIR E FECHAR MENU
+  mobileMenuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("show");
+
+    mobileMenuBtn.setAttribute("aria-expanded", isOpen);
+  });
+
+  // ALTERNAR TEMA
+  mobileThemeBtn.addEventListener("click", () => {
+    themeBtn.click();
+
+    mobileMenu.classList.remove("show");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+  });
+
+  // ESTUDAR AGORA
+  mobileStudyBtn.addEventListener("click", () => {
+    newChat.click();
+
+    mobileMenu.classList.remove("show");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+  });
+
 
 // ABRIR BIBLIOTECA
 libraryTab.addEventListener("click", () => {
@@ -2256,6 +2286,32 @@ newChat.addEventListener("click", () => {
 // ALTERNAR TEMA
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("dark");
+});
+  // MENU MOBILE
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+const mobileStudyBtn = document.getElementById("mobileStudyBtn");
+
+// ABRIR E FECHAR MENU
+mobileMenuBtn.addEventListener("click", () => {
+  const isOpen = mobileMenu.classList.toggle("show");
+
+  mobileMenuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+// ALTERNAR TEMA PELO MENU
+mobileThemeBtn.addEventListener("click", () => {
+  themeBtn.click();
+  mobileMenu.classList.remove("show");
+  mobileMenuBtn.setAttribute("aria-expanded", "false");
+});
+
+// ESTUDAR AGORA PELO MENU
+mobileStudyBtn.addEventListener("click", () => {
+  newChat.click();
+  mobileMenu.classList.remove("show");
+  mobileMenuBtn.setAttribute("aria-expanded", "false");
 });
 
 // INICIALIZAR BIBLIOTECA
