@@ -1124,14 +1124,20 @@ body.dark {
 
     
 /* MENU HAMBÚRGUER - SOMENTE CELULAR */
-
 .mobile-menu-button {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
-
 .mobile-menu {
   display: none;
 }
+      
+.mobile-menu.show {
+  display: block;
+      }
 
 @media (max-width: 700px) {
   .mobile-menu-button {
@@ -2071,67 +2077,19 @@ function renderHighlightedText(element, text) {
   }
 
   // ENVIAR PERGUNTA
+  <button class="send-button" id="sendBtn" type="submit">↑</button>
 
-async function sendQuestion(question) {
-  const pergunta = question.trim();
+const sendBtn = document.getElementById("sendBtn");
 
-  if (!pergunta) return;
+sendBtn.addEventListener("click", (event) => {
+  event.preventDefault();
 
-  welcome.style.display = "none";
+  const question = input.value.trim();
 
-  addMessage("user", pergunta);
-  showTyping();
+  if (!question) return;
 
-  input.value = "";
-  input.disabled = true;
-
-  const sendBtn = document.getElementById("sendBtn");
-  sendBtn.disabled = true;
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        question: pergunta
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || data.status !== "success" || !data.resposta) {
-      throw new Error(data.erro || "Erro ao gerar resposta.");
-    }
-
-    if (typingElement) {
-      typingElement.remove();
-      typingElement = null;
-    }
-
-    addMessage("bot", data.resposta);
-
-  } catch (error) {
-    console.error("Erro no Farmainfo IA:", error);
-
-    if (typingElement) {
-      typingElement.remove();
-      typingElement = null;
-    }
-
-    addMessage(
-      "bot",
-      "Não consegui conectar à inteligência artificial neste momento. 💊\n\nVerifique sua conexão ou tente novamente mais tarde."
-    );
-
-  } finally {
-    input.disabled = false;
-    sendBtn.disabled = false;
-    input.focus();
-  }
-}
-
+  sendQuestion(question);
+});
   
   // BIBLIOTECA DE CONCEITOS
 
