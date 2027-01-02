@@ -1272,6 +1272,7 @@ body.dark {
 
       <div class="input-area">
         <form id="chatForm">
+          
           <div class="input-box">
             <input
               type="text"
@@ -2077,8 +2078,7 @@ function renderHighlightedText(element, text) {
   }
 
   // ENVIAR PERGUNTA
-  <button class="send-button" id="sendBtn" type="submit">↑</button>
-
+  
 const sendBtn = document.getElementById("sendBtn");
 
 sendBtn.addEventListener("click", (event) => {
@@ -2181,12 +2181,6 @@ chatTab.addEventListener("click", () => {
   libraryTab.classList.remove("active");
   chatTab.classList.add("active");
 });
-  
-  // MENU MOBILE
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
-  const mobileStudyBtn = document.getElementById("mobileStudyBtn");
 
   // ABRIR E FECHAR MENU
   mobileMenuBtn.addEventListener("click", () => {
